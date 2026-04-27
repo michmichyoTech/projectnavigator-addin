@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project xmlns="http://schemas.microsoft.com/project">
+  <Name>Test MDY Slash Dates</Name>
+  <Tasks>
+    <Task>
+      <UID>951</UID>
+      <ID>51</ID>
+      <Name>Preparation</Name>
+      <Start>05/13/2026</Start>
+      <Finish>05/14/2026</Finish>
+    </Task>
+    <Task>
+      <UID>952</UID>
+      <ID>52</ID>
+      <Name>Execution</Name>
+      <Start>05/15/2026</Start>
+      <Finish>05/16/2026</Finish>
+      <PredecessorLink>
+        <PredecessorUID>951</PredecessorUID>
+        <Type>1</Type>
+      </PredecessorLink>
+    </Task>
+  </Tasks>
+</Project>

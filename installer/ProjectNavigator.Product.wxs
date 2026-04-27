@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <Package
+    Name="Project Navigator"
+    Manufacturer="Mass Consultants"
+    Version="$(var.ProductVersion)"
+    UpgradeCode="{AA895190-89FA-46D1-8492-3081DA500887}"
+    Scope="perMachine">
+    <SummaryInformation
+      Description="Project Navigator add-in for Microsoft Project"
+      Manufacturer="Mass Consultants" />
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Project Navigator is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+    <ui:WixUI Id="WixUI_Minimal" />
+    <WixVariable Id="WixUILicenseRtf" Value="$(var.LicenseRtf)" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="CompanyFolder" Name="Mass Consultants">
+        <Directory Id="INSTALLFOLDER" Name="Project Navigator" />
+      </Directory>
+    </StandardDirectory>
+
+    <Feature Id="MainFeature" Title="Project Navigator" Level="1">
+      <ComponentGroupRef Id="ProjectNavigatorPayload" />
+      <ComponentRef Id="ProjectNavigatorAddinRegistration" />
+      <ComponentRef Id="LegacyDevelopmentRegistrationCleanup" />
+      <ComponentRef Id="UserAddinRegistrationCleanup" />
+    </Feature>
+  </Package>
+
+  <Fragment>
+    <Component Id="ProjectNavigatorAddinRegistration" Directory="INSTALLFOLDER" Guid="{5429514B-E265-4204-A10D-4C0CFA6ECB1B}">
+      <RegistryKey Root="HKLM" Key="Software\Microsoft\Office\MS Project\Addins\ProjectNavigatorAddin">
+        <RegistryValue Name="Description" Value="Project Navigator" Type="string" KeyPath="yes" />
+        <RegistryValue Name="FriendlyName" Value="Project Navigator" Type="string" />
+        <RegistryValue Name="LoadBehavior" Value="3" Type="integer" />
+        <RegistryValue Name="Manifest" Value="[INSTALLFOLDER]ProjectNavigatorAddin.vsto|vstolocal" Type="string" />
+      </RegistryKey>
+    </Component>
+    <Component Id="LegacyDevelopmentRegistrationCleanup" Directory="INSTALLFOLDER" Guid="{3FFD35EA-F736-4495-AD4A-37EDB476722D}">
+      <RegistryValue Root="HKLM" Key="Software\Mass Consultants\ProjectNavigatorAddin" Name="LegacyDevelopmentRegistrationCleanup" Value="1" Type="integer" KeyPath="yes" />
+      <RemoveRegistryKey Root="HKLM" Key="Software\Microsoft\Office\MS Project\Addins\ProjectNavigatorAddin" Action="removeOnInstall" />
+      <RemoveRegistryKey Root="HKCU" Key="Software\Microsoft\Office\MS Project\Addins\ProjectNavigatorAddin" Action="removeOnInstall" />
+      <RemoveRegistryKey Root="HKCU" Key="Software\Microsoft\Office\MS Project\AddinsData\ProjectNavigatorAddin" Action="removeOnInstall" />
+      <RemoveRegistryValue Root="HKCU" Key="Software\Microsoft\Office\16.0\MS Project\AddInLoadTimes" Name="ProjectNavigatorAddin" />
+      <RemoveRegistryValue Root="HKCU" Key="Software\Microsoft\Office\16.0\Common\CustomUIValidationCache" Name="ProjectNavigatorAddin.Microsoft.Project.Project" />
+    </Component>
+    <Component Id="UserAddinRegistrationCleanup" Directory="INSTALLFOLDER" Guid="{0EBEF7EB-75A8-44D0-8C5C-851C0B3E019E}">
+      <RegistryValue Root="HKCU" Key="Software\Mass Consultants\ProjectNavigatorAddin" Name="UserAddinRegistrationCleanup" Value="1" Type="integer" KeyPath="yes" />
+      <RemoveRegistryKey Id="RemoveUserProjectNavigatorAddinOnInstall" Root="HKCU" Key="Software\Microsoft\Office\MS Project\Addins\ProjectNavigatorAddin" Action="removeOnInstall" />
+      <RemoveRegistryKey Id="RemoveUserProjectNavigatorAddinOnUninstall" Root="HKCU" Key="Software\Microsoft\Office\MS Project\Addins\ProjectNavigatorAddin" Action="removeOnUninstall" />
+      <RemoveRegistryKey Id="RemoveUserProjectNavigatorAddinsDataOnInstall" Root="HKCU" Key="Software\Microsoft\Office\MS Project\AddinsData\ProjectNavigatorAddin" Action="removeOnInstall" />
+      <RemoveRegistryKey Id="RemoveUserProjectNavigatorAddinsDataOnUninstall" Root="HKCU" Key="Software\Microsoft\Office\MS Project\AddinsData\ProjectNavigatorAddin" Action="removeOnUninstall" />
+      <RemoveRegistryValue Root="HKCU" Key="Software\Microsoft\Office\16.0\MS Project\AddInLoadTimes" Name="ProjectNavigatorAddin" />
+      <RemoveRegistryValue Root="HKCU" Key="Software\Microsoft\Office\16.0\Common\CustomUIValidationCache" Name="ProjectNavigatorAddin.Microsoft.Project.Project" />
+    </Component>
+  </Fragment>
+</Wix>

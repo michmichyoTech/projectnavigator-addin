@@ -1,0 +1,1021 @@
+/* Theme variables used to apply the current dark interface consistently. */
+:root {
+  --color-page-background: #666666;
+  --color-surface-strong: #565656;
+  --color-surface: #606060;
+  --color-surface-muted: #707070;
+  --color-surface-subtle: #7a7a7a;
+  --color-border: #868686;
+  --color-border-strong: #a0a0a0;
+  --color-text: #f5f5f5;
+  --color-text-muted: #dddddd;
+  --color-text-subtle: #c6c6c6;
+  --color-accent: #9dc3e6;
+  --color-accent-soft: rgba(157, 195, 230, 0.28);
+  --color-table-selected: #4f6475;
+  --color-connector: #d8d8d8;
+  --color-control-background: #505050;
+  --color-mindmap-card-background: #4a4a4a;
+  --color-warning: #e5bf62;
+  --color-error: #ff8c7a;
+  --color-shadow: rgba(0, 0, 0, 0.28);
+}
+
+/* Base page styling for typography, spacing, and background colors. */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--color-page-background);
+  color: var(--color-text);
+}
+
+/* Application header container. */
+.app-header {
+  padding: 16px 20px;
+  background: var(--color-surface-strong);
+  border-bottom: 1px solid var(--color-border);
+  text-align: center;
+}
+
+/* Main application title inside the header. */
+.app-header h1 {
+  margin: 0 0 4px 0;
+}
+
+/* Secondary header description text. */
+.app-header p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+/* Signature line shown below the subtitle in the application header. */
+.app-header-signature {
+  margin-top: 6px;
+  color: var(--color-text-subtle);
+}
+
+/* Top control bar containing file and search controls. */
+.search-panel {
+  min-height: 56px;
+  padding: 12px 20px;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Group one related set of controls inside the search area. */
+.search-controls-group {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.print-controls-group {
+  margin-left: auto;
+}
+
+/* File picker control group. */
+.file-load-control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Visible label styled as the file picker button. */
+.file-load-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 8px 14px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 4px;
+  background: var(--color-control-background);
+  color: var(--color-text);
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+/* Text showing the currently selected file name. */
+#planning-file-status {
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+/* Generic message shown inside the task-list panel. */
+.task-list-message {
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Informational task-list message styling. */
+.task-list-message.info {
+  color: var(--color-warning);
+}
+
+/* Error task-list message styling. */
+.task-list-message.error {
+  color: var(--color-error);
+}
+
+/* Generic stacked search-field block. */
+.search-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Labels inside search-field blocks. */
+.search-field label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Text inputs inside search-field blocks. */
+.search-field input {
+  width: 180px;
+  padding: 6px 8px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 4px;
+  box-sizing: border-box;
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+/* Select inputs inside search-field blocks. */
+.search-field select {
+  width: 180px;
+  padding: 6px 8px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 4px;
+  box-sizing: border-box;
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+/* Container used to align the validation button. */
+.search-action {
+  display: flex;
+  align-items: flex-end;
+  min-height: 100%;
+}
+
+/* Validation button appearance. */
+.search-action button {
+  padding: 8px 14px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 4px;
+  background: var(--color-control-background);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+/* Main split layout with left panel, divider, and right panel. */
+.app-layout {
+  display: grid;
+  grid-template-columns: 320px 8px minmax(260px, 1fr);
+  min-height: calc(100vh - 144px);
+  gap: 0;
+}
+
+/* Shared box sizing and padding for both content panels. */
+.left-panel,
+.right-panel {
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+/* Left panel hosting the task list. */
+.left-panel {
+  background: var(--color-surface-strong);
+  overflow: auto;
+}
+
+/* Draggable divider between the two main panels. */
+.panel-divider {
+  background: var(--color-surface-subtle);
+  cursor: col-resize;
+  border-left: 1px solid var(--color-border);
+  border-right: 1px solid var(--color-border);
+}
+
+/* Task-list container with horizontal scrolling for wide tables. */
+#task-list {
+  overflow-x: auto;
+}
+
+/* Rendered task table containing one row per task. */
+.task-table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: collapse;
+  background: var(--color-surface);
+  table-layout: fixed;
+}
+
+/* Shared cell styling for the task table. */
+.task-table th,
+.task-table td {
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+/* Header cells of the task table. */
+.task-table th {
+  background: var(--color-surface-muted);
+  position: relative;
+  user-select: none;
+}
+
+/* Selected task row styling inside the task table. */
+.task-table tbody tr.is-selected {
+  background: var(--color-table-selected);
+}
+
+/* Summary-task rows are rendered in bold in the left-panel task table. */
+.task-table tbody tr.is-summary td {
+  font-weight: 700;
+}
+
+/* Preserve WBS-based indentation spaces inside the task-name column. */
+.task-name-cell {
+  white-space: pre;
+}
+
+/* Invisible handle used to resize one table column. */
+.column-resize-handle {
+  position: absolute;
+  top: 0;
+  right: -4px;
+  width: 8px;
+  height: 100%;
+  cursor: col-resize;
+}
+
+/* Right panel hosting the visualization area. */
+.right-panel {
+  background: var(--color-surface);
+  border-left: 1px solid var(--color-border);
+  overflow: auto;
+}
+
+/* Right-panel content area base sizing. */
+#task-details {
+  min-height: 240px;
+}
+
+/* Centered right-panel layout used for empty state, selected task, and messages. */
+#task-details.task-details-centered {
+  min-height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Right-panel layout used when showing a filtered task table. */
+#task-details.task-details-table-view {
+  display: block;
+}
+
+/* Right-panel layout used for the zoomable mindmap visualization. */
+#task-details.task-details-mindmap-view {
+  display: grid;
+  gap: 12px;
+}
+
+/* Controls bar used to zoom and fit the mindmap. */
+.mindmap-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* Button used by the mindmap zoom controls. */
+.mindmap-zoom-button,
+.mindmap-fit-button {
+  padding: 6px 10px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 4px;
+  background: var(--color-control-background);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+/* Range input used to control the current mindmap zoom level. */
+.mindmap-zoom-range {
+  width: 120px;
+}
+
+/* Scrollable viewport that hosts the zoomed mindmap. */
+.mindmap-viewport {
+  overflow: auto;
+  min-height: 460px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: linear-gradient(180deg, #6d6d6d 0%, #5f5f5f 100%);
+  cursor: grab;
+  overscroll-behavior: contain;
+  touch-action: none;
+  user-select: none;
+}
+
+/* Scroll area sized to the effective zoomed mindmap dimensions. */
+.mindmap-scroll-area {
+  position: relative;
+  min-width: 100%;
+  min-height: 100%;
+}
+
+.mindmap-scroll-area > .task-visualization {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* Drag state for the zoomed mindmap viewport. */
+.mindmap-viewport.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+/* Zoomed mindmap canvas containing predecessors, selected task, successors, and connectors. */
+.task-visualization {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(260px, 320px) minmax(320px, 1fr) minmax(260px, 320px);
+  gap: 80px;
+  align-items: center;
+  min-width: 1100px;
+  min-height: 520px;
+  padding: 32px;
+  transform-origin: top left;
+}
+
+/* Wider mindmap grid used only when a second predecessor level is visible. */
+.task-visualization.has-second-predecessors {
+  grid-template-columns: minmax(260px, 320px) minmax(260px, 320px) minmax(320px, 1fr) minmax(260px, 320px);
+  min-width: 1460px;
+}
+
+/* Wider mindmap grid used only when a second successor level is visible. */
+.task-visualization.has-second-successors {
+  grid-template-columns: minmax(260px, 320px) minmax(320px, 1fr) minmax(260px, 320px) minmax(260px, 320px);
+  min-width: 1460px;
+}
+
+/* Widest mindmap grid used when both second-level columns are visible together. */
+.task-visualization.has-second-predecessors.has-second-successors {
+  grid-template-columns: minmax(260px, 320px) minmax(260px, 320px) minmax(320px, 1fr) minmax(260px, 320px) minmax(260px, 320px);
+  min-width: 1820px;
+}
+
+/* SVG layer drawing bezier connectors across the mindmap. */
+.mindmap-connectors {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* One bezier connector line in the mindmap. */
+.mindmap-connector {
+  fill: none;
+  stroke: var(--color-connector);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* Text and background shown above the center of one dependency connector. */
+.mindmap-connector-label text {
+  fill: var(--color-text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Background pill behind the dependency connector label. */
+.mindmap-connector-label rect {
+  fill: rgba(82, 82, 82, 0.94);
+  stroke: var(--color-border-strong);
+}
+
+/* Side column used to stack direct dependency items. */
+.second-predecessors-column,
+.predecessors-column,
+.successors-column,
+.second-successors-column {
+  display: grid;
+  gap: 14px;
+  align-content: center;
+}
+
+/* Short heading used to verify how many direct dependency tasks were found. */
+.dependency-heading {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+/* One visible dependency item in the visualization. */
+.dependency-item {
+  min-width: 260px;
+  box-shadow: 0 8px 20px var(--color-shadow);
+}
+
+/* Clickable dependency cards used to select a predecessor or successor from the mindmap. */
+.dependency-card-button {
+  cursor: pointer;
+}
+
+/* Hover and keyboard focus feedback for clickable dependency cards. */
+.dependency-card-button:hover,
+.dependency-card-button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Visual marker used when one dependency card actively constrains or is constrained on start date. */
+.dependency-item.is-active-start-constraint {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px var(--color-accent-soft), 0 10px 24px var(--color-shadow);
+}
+
+/* Center column hosting the usual selected-task card. */
+.selected-task-column {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Centered block used to show the currently selected task. */
+.selected-task-card {
+  min-width: 320px;
+  max-width: 100%;
+  padding: 20px 24px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-mindmap-card-background);
+  box-sizing: border-box;
+  box-shadow: 0 10px 24px var(--color-shadow);
+}
+
+/* Table used to structure the selected-task block in three rows. */
+.selected-task-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* Shared cell styling inside the selected-task table. */
+.selected-task-cell,
+.selected-task-name-cell {
+  padding: 10px 12px;
+  border: none;
+}
+
+/* Name row cell centered across the full width of the selected-task table. */
+.selected-task-name-cell {
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* One half-width selected-task cell stacking label and value. */
+.selected-task-cell {
+  width: 50%;
+  vertical-align: top;
+}
+
+/* Label text for a selected-task field. */
+.selected-task-field-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text-subtle);
+  text-transform: uppercase;
+}
+
+/* Value text for a selected-task field. */
+.selected-task-field-value {
+  display: block;
+  margin-top: 4px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Centered message shown in the right panel when no searched ID is found. */
+.task-details-message {
+  margin: 0;
+  font-size: 16px;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.license-gate-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  box-sizing: border-box;
+  background: var(--color-page-background);
+}
+
+.app-shell-license {
+  width: min(520px, 100%);
+}
+
+.license-gate {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  box-shadow: 0 16px 36px var(--color-shadow);
+}
+
+.license-gate-body {
+  display: grid;
+  gap: 12px;
+  padding: 24px;
+}
+
+.license-gate-kicker,
+.license-gate-meta {
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+.license-gate-title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.15;
+}
+
+.license-gate-status {
+  width: fit-content;
+  max-width: 100%;
+  padding: 6px 10px;
+  border: 1px solid rgba(229, 191, 98, 0.45);
+  border-radius: 999px;
+  color: var(--color-warning);
+  background: rgba(229, 191, 98, 0.14);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.license-gate-message {
+  margin: 0;
+  color: var(--color-text);
+  line-height: 1.45;
+}
+
+.license-gate-form {
+  display: grid;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.license-gate-form input {
+  width: 100%;
+  min-height: 38px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 6px;
+  padding: 8px 10px;
+  box-sizing: border-box;
+  color: var(--color-text);
+  background: var(--color-control-background);
+  font: inherit;
+}
+
+.license-gate-form input:disabled {
+  opacity: 0.65;
+}
+
+.button-primary {
+  min-height: 38px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 6px;
+  padding: 8px 14px;
+  color: var(--color-text);
+  background: var(--color-control-background);
+  cursor: pointer;
+  font: inherit;
+}
+
+.button-primary:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
+.license-gate-feedback {
+  padding: 8px 10px;
+  border: 1px solid rgba(229, 191, 98, 0.45);
+  border-radius: 6px;
+  color: var(--color-warning);
+  background: rgba(229, 191, 98, 0.14);
+  font-size: 13px;
+}
+
+.license-summary-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 18px;
+  padding: 4px 0 0;
+  color: var(--color-text);
+  font-size: 11px;
+  line-height: 1.2;
+  min-width: 0;
+}
+
+.license-summary-line[hidden] {
+  display: none;
+}
+
+.license-summary-label {
+  color: var(--color-warning);
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+
+.license-summary-value {
+  color: var(--color-text);
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Shared top margin reset for panel titles. */
+.left-panel h2,
+.right-panel h2 {
+  margin-top: 0;
+}
+
+body.vsto-host-mode {
+  height: 100vh;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+body.vsto-host-mode .app-header,
+body.vsto-host-mode .file-load-control,
+body.vsto-host-mode .task-search-controls-group,
+body.vsto-host-mode .left-panel,
+body.vsto-host-mode .panel-divider,
+body.vsto-host-mode .left-panel h2,
+body.vsto-host-mode .right-panel h2,
+body.vsto-host-mode .dependency-level-action,
+body.vsto-host-mode #dependency-level-validate-button {
+  display: none !important;
+}
+
+body.vsto-host-mode .search-panel {
+  flex: 0 0 auto;
+  min-height: 0;
+  padding: 10px;
+  border: 0;
+  background: var(--color-page-background);
+  display: block;
+  align-items: end;
+}
+
+body.vsto-host-mode .search-controls-group {
+  min-width: 0;
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--color-surface);
+  border-color: var(--color-border);
+}
+
+body.vsto-host-mode .function-controls-group {
+  width: 100%;
+  overflow-x: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.function-controls-table {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.function-control-cell {
+  min-width: 0;
+}
+
+body.vsto-host-mode .function-controls-table {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 0;
+  border-collapse: collapse;
+}
+
+body.vsto-host-mode .function-control-cell {
+  display: table-cell;
+  vertical-align: bottom;
+  width: 25%;
+  padding: 0 4px;
+}
+
+body.vsto-host-mode .function-control-cell-zoom {
+  white-space: nowrap;
+}
+
+body.vsto-host-mode .search-field {
+  min-width: 0;
+}
+
+body.vsto-host-mode .search-field label {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+body.vsto-host-mode .search-field select {
+  width: 100%;
+}
+
+body.vsto-host-mode .search-action {
+  min-height: 0;
+}
+
+body.vsto-host-mode .search-action button {
+  width: 100%;
+  min-height: 32px;
+}
+
+body.vsto-host-mode .mindmap-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  white-space: nowrap;
+}
+
+body.vsto-host-mode .mindmap-zoom-button,
+body.vsto-host-mode .mindmap-fit-button {
+  min-height: 32px;
+  padding: 6px 7px;
+  vertical-align: middle;
+}
+
+body.vsto-host-mode .mindmap-zoom-range {
+  width: calc(100% - 96px);
+  min-width: 48px;
+  vertical-align: middle;
+}
+
+body.vsto-host-mode .app-layout {
+  display: block;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0 10px 10px;
+  box-sizing: border-box;
+  background: var(--color-page-background);
+}
+
+body.vsto-host-mode .right-panel {
+  height: 100%;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+body.vsto-host-mode #task-details {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+}
+
+body.vsto-host-mode #task-details.task-details-centered {
+  min-height: 100%;
+}
+
+body.vsto-host-mode #task-details.task-details-mindmap-view {
+  gap: 0;
+}
+
+body.vsto-host-mode .mindmap-viewport {
+  flex: 1 1 auto;
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 0;
+}
+
+body.print-mode {
+  background: #ffffff;
+  color: #111827;
+}
+
+body.print-mode .app-header,
+body.print-mode .search-panel,
+body.print-mode .left-panel,
+body.print-mode .panel-divider,
+body.print-mode .right-panel > h2,
+body.print-mode .mindmap-controls {
+  display: none !important;
+}
+
+body.print-mode .app-layout,
+body.print-mode .right-panel,
+body.print-mode #task-details,
+body.print-mode .mindmap-viewport,
+body.print-mode .task-visualization {
+  background: #ffffff;
+  color: #111827;
+}
+
+body.print-mode .app-layout {
+  display: block;
+  min-height: 0;
+}
+
+body.print-mode .right-panel {
+  border: 0;
+  overflow: visible;
+  padding: 0;
+}
+
+body.print-mode #task-details {
+  display: block;
+  min-height: 0;
+}
+
+body.print-mode .mindmap-viewport {
+  overflow: visible;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  cursor: default;
+}
+
+body.print-mode .task-visualization {
+  width: var(--print-graph-width, max-content);
+  min-width: var(--print-graph-width, 1100px);
+  min-height: 520px;
+  padding: 24px;
+  transform: scale(var(--print-graph-scale, 1)) !important;
+  transform-origin: top left;
+}
+
+body.print-mode .selected-task-card {
+  background: #ffffff;
+  color: #111827;
+  border-color: #cbd5e1;
+  box-shadow: none;
+}
+
+body.print-mode .selected-task-field-label,
+body.print-mode .dependency-heading {
+  color: #475569;
+}
+
+body.print-mode .mindmap-connector {
+  stroke: #2563eb;
+}
+
+body.print-mode .mindmap-connector-label text {
+  fill: #111827;
+}
+
+body.print-mode .mindmap-connector-label rect {
+  fill: #ffffff;
+  stroke: #94a3b8;
+}
+
+body.print-mode .dependency-item.is-active-start-constraint {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+}
+
+@media print {
+  @page {
+    size: landscape;
+    margin: 10mm;
+  }
+
+  :root {
+    --color-page-background: #ffffff;
+    --color-surface-strong: #ffffff;
+    --color-surface: #ffffff;
+    --color-surface-muted: #ffffff;
+    --color-surface-subtle: #f8fafc;
+    --color-border: #cbd5e1;
+    --color-border-strong: #94a3b8;
+    --color-text: #111827;
+    --color-text-muted: #475569;
+    --color-text-subtle: #64748b;
+    --color-accent: #2563eb;
+    --color-accent-soft: rgba(37, 99, 235, 0.18);
+    --color-connector: #2563eb;
+    --color-shadow: transparent;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    overflow: visible !important;
+  }
+
+  .app-header,
+  .search-panel,
+  .left-panel,
+  .panel-divider,
+  .right-panel > h2,
+  .mindmap-controls {
+    display: none !important;
+  }
+
+  .app-layout,
+  .right-panel,
+  #task-details,
+  .mindmap-viewport,
+  .task-visualization {
+    background: #ffffff !important;
+    color: #111827 !important;
+    overflow: visible !important;
+  }
+
+  .app-layout {
+    display: block !important;
+    min-height: 0 !important;
+  }
+
+  .right-panel {
+    border: 0 !important;
+    padding: 0 !important;
+  }
+
+  #task-details {
+    display: block !important;
+    min-height: 0 !important;
+  }
+
+  .mindmap-viewport {
+    min-height: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  .task-visualization {
+    width: var(--print-graph-width, max-content) !important;
+    min-width: var(--print-graph-width, 1100px) !important;
+    min-height: 520px !important;
+    padding: 24px !important;
+    transform: scale(var(--print-graph-scale, 1)) !important;
+    transform-origin: top left !important;
+    break-inside: avoid;
+  }
+
+  .selected-task-card {
+    background: #ffffff !important;
+    color: #111827 !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: none !important;
+  }
+
+  .selected-task-field-label,
+  .dependency-heading {
+    color: #475569 !important;
+  }
+
+  .mindmap-connector {
+    stroke: #2563eb !important;
+  }
+
+  .mindmap-connector-label text {
+    fill: #111827 !important;
+  }
+
+  .mindmap-connector-label rect {
+    fill: #ffffff !important;
+    stroke: #94a3b8 !important;
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "tasks": [
+    {
+      "id": 10,
+      "uniqueId": 100,
+      "name": "Kickoff",
+      "startDate": "2026-03-01",
+      "endDate": "2026-03-01"
+    },
+    {
+      "id": 20,
+      "uniqueId": 200,
+      "name": "Requirements workshop",
+      "startDate": "2026-03-02",
+      "endDate": "2026-03-03"
+    },
+    {
+      "id": 30,
+      "uniqueId": 300,
+      "name": "Scope approval",
+      "startDate": "2026-03-04",
+      "endDate": "2026-03-04"
+    },
+    {
+      "id": 40,
+      "uniqueId": 400,
+      "name": "Data mapping",
+      "startDate": "2026-03-05",
+      "endDate": "2026-03-07"
+    },
+    {
+      "id": 50,
+      "uniqueId": 500,
+      "name": "XML parser prototype",
+      "startDate": "2026-03-08",
+      "endDate": "2026-03-11"
+    },
+    {
+      "id": 60,
+      "uniqueId": 600,
+      "name": "CSV parser prototype",
+      "startDate": "2026-03-08",
+      "endDate": "2026-03-10"
+    },
+    {
+      "id": 70,
+      "uniqueId": 700,
+      "name": "Unified task model",
+      "startDate": "2026-03-12",
+      "endDate": "2026-03-14"
+    },
+    {
+      "id": 80,
+      "uniqueId": 800,
+      "name": "Dependency graph build",
+      "startDate": "2026-03-15",
+      "endDate": "2026-03-17"
+    },
+    {
+      "id": 90,
+      "uniqueId": 900,
+      "name": "UI task list binding",
+      "startDate": "2026-03-18",
+      "endDate": "2026-03-20"
+    },
+    {
+      "id": 100,
+      "uniqueId": 1000,
+      "name": "Visualization panel binding",
+      "startDate": "2026-03-21",
+      "endDate": "2026-03-24"
+    }
+  ],
+  "dependencyLinks": [
+    {
+      "predecessorId": 10,
+      "successorId": 20,
+      "type": "FS"
+    },
+    {
+      "predecessorId": 20,
+      "successorId": 30,
+      "type": "FS"
+    },
+    {
+      "predecessorId": 30,
+      "successorId": 40,
+      "type": "FS"
+    },
+    {
+      "predecessorId": 40,
+      "successorId": 50,
+      "type": "FS"
+    },
+    {
+      "predecessorId": 40,
+      "successorId": 60,
+      "type": "FS"
+    },
+    {
+      "predecessorId": 50,
+      "successorId": 70,
+      "type": "FS"
+    },
+    {
+      "predecessorId": 60,
+      "successorId": 70,
+      "type": "FS"
+    },
+    {
+      "predecessorId": 70,
+      "successorId": 80,
+      "type": "FS"
+    },
+    {
+      "predecessorId": 80,
+      "successorId": 90,
+      "type": "FS"
+    },
+    {
+      "predecessorId": 80,
+      "successorId": 100,
+      "type": "FS"
+    },
+    {
+      "predecessorId": 90,
+      "successorId": 100,
+      "type": "FS"
+    }
+  ]
+}

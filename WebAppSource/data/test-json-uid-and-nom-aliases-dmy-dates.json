@@ -1,0 +1,25 @@
+{
+  "tasks": [
+    {
+      "id": 1,
+      "UID": 101,
+      "Nom": "Analyse",
+      "start date": "13/03/2026",
+      "finish date": "14/03/2026"
+    },
+    {
+      "id": 2,
+      "UID": 102,
+      "Nom": "Validation",
+      "start date": "15/03/2026",
+      "finish date": "16/03/2026"
+    }
+  ],
+  "dependencyLinks": [
+    {
+      "predecessorId": 1,
+      "successorId": 2,
+      "type": "FS"
+    }
+  ]
+}

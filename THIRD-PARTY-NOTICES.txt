@@ -1,0 +1,5 @@
+Project Navigator includes Microsoft WebView2 runtime loader components through the Microsoft.Web.WebView2 NuGet package.
+
+Project Navigator packages the web frontend files from the local project-navigator repository into the VSTO add-in output.
+
+Review dependency licenses before public release if additional frontend libraries are added.
