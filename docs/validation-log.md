@@ -559,16 +559,6 @@ Manual validation completed by the user:
 - Internal MSI does not show the EULA and keeps the internal perpetual license flow.
 - Project Navigator internal registry residue was cleaned from the current user Office add-in keys and caches before final validation.
 
-Manual validation protocol:
-
-1. Run `dist\ProjectNavigator-1.0.0.0.msi`.
-2. Confirm the installer shows an EULA screen and requires acceptance before installation can continue.
-3. Finish the install, open Microsoft Project, and confirm Project Navigator appears under `Mass Consultants tools`.
-4. Confirm the pane opens and reaches the blocking license screen or unlocked pane as expected.
-5. Run `dist\ProjectNavigator-Internal-1.0.0.0.msi`.
-6. Confirm the internal installer does not show an EULA screen.
-7. Open Microsoft Project and confirm the internal add-in loads without the public license gate.
-
 ## 2026-04-27 - REPO-MIGRATION-001 GitHub-ready VSTO repository
 
 Automatic validation completed.
@@ -593,3 +583,22 @@ Automatic validation completed.
 - Generated public MSI: `dist\ProjectNavigator-1.0.0.0.msi`.
 - `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build-msi.ps1 -Flavor Internal`: passed.
 - Generated internal MSI: `dist\ProjectNavigator-Internal-1.0.0.0.msi`.
+
+## 2026-04-27 - Session closure
+
+Documentation closure completed.
+
+- `docs/backlog.md` was updated to reflect the validated v1.0.0 state instead of the early bootstrap state.
+- `docs/implementation-plan.md` was updated to describe the current architecture, MSI build commands, license split, ribbon sharing, release tag, and pending GitHub remote setup.
+- `docs/current-step.md` remains `Validated` and records local commit/tag state.
+- Project Navigator release is frozen locally with tag `v1.0.0-project-navigator-msi`.
+- Project Navigator push is pending because this repository has no configured remote.
+- LBS source change for the shared ribbon group was committed and pushed separately:
+  - `9e7a504 fix: share mass consultants ribbon group`
+
+Administrative next step:
+
+```powershell
+git remote add origin <PROJECT_NAVIGATOR_GITHUB_URL>
+git push -u origin master --follow-tags
+```

@@ -43,3 +43,10 @@ Automatic build/packaging validation followed by manual MSI validation.
 
 ## Status
 Validated
+
+## Closure
+- User validation completed.
+- Project Navigator commit created locally: `afe05c8 fix: separate public and internal licensing`.
+- Validated release tag created locally: `v1.0.0-project-navigator-msi`.
+- Project Navigator push is still pending because no GitHub remote is configured for this repository.
+- LBS ribbon compatibility commit was pushed separately to `tilos-full-workflow`: `9e7a504 fix: share mass consultants ribbon group`.

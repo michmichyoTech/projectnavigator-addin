@@ -1,33 +1,55 @@
-# Backlog - Unit tasks (current state)
+# Backlog - Current State
 
-## Phase 1 - Project bootstrap
-- [x] Create repository folder `ProjectAddin/`
-- [x] Add `ProjectAddin.csproj` placeholder and `ProjectAddin.sln` note (recorded previously, but see current gap below)
-- [x] Add `ThisAddIn.cs` placeholder with initialization hooks
-- [x] Add `ProjectAddin/README.md` with manual VS steps
-- [x] Add `.gitignore` recommendations (advice provided)
+## Validated for v1.0.0
+- [x] Project Navigator VSTO shell opens in Microsoft Project.
+- [x] The pane loads active Microsoft Project data.
+- [x] Selecting a task in Microsoft Project selects it in the pane.
+- [x] Selecting a task in the pane selects it in Microsoft Project when the task is visible in the active view.
+- [x] VSTO ergonomics:
+  - single function bar;
+  - dependency level selector;
+  - extra task label field selector;
+  - print button;
+  - zoom controls;
+  - maximize/restore window control;
+  - visualization area without unnecessary frame or vertical scrollbar;
+  - vertical and horizontal grab-and-pan.
+- [x] Office gray dark palette based on `#666666`.
+- [x] Project Navigator ribbon logo.
+- [x] Public license flow:
+  - product code `MCPROJNAV`;
+  - blocking license screen;
+  - validation through the existing Cloudflare license service;
+  - license validity summary at the bottom of the visualization area.
+- [x] Internal license flow:
+  - internal MSI has no EULA;
+  - internal build uses the internal perpetual license;
+  - internal perpetual mode is additionally guarded by assembly name.
+- [x] MSI packaging:
+  - public MSI includes EULA;
+  - public MSI installs as `Mass Consultants Project Navigator`;
+  - internal MSI installs as `Mass Consultants Project Navigator Internal`;
+  - both MSI builds are generated from `scripts/build-msi.ps1`.
+- [x] GitHub-ready repository layout:
+  - canonical VSTO project at repository root;
+  - embedded frontend under `WebAppSource`;
+  - installer sources under `installer`;
+  - build scripts under `scripts`.
+- [x] Project Navigator and LBS source are prepared to share the same Office ribbon group through `mc:MassConsultantsToolsGroup`.
 
-## Blocking item
-- [x] Verify prerequisites (script execution)
-  - Automatic validation on 2026-04-27: PowerShell script execution works, WebView2 runtime appears available, and Microsoft Project was found as 64-bit.
-  - Transcript produced at `C:\Users\yoram\AppData\Local\Temp\install-prereqs-transcript-d22d5e28-0992-4860-83bf-51a60334125d.txt`.
+## Frozen version
+- Local tag: `v1.0.0-project-navigator-msi`.
+- Tagged commit after documentation closure should be the source of truth for the validated MSI state.
 
-## Current VSTO validation task
-- [ ] Validate Project Navigator inside the VSTO shell
-  - `ProjectNavigatorAddin.sln` and `ProjectNavigatorAddin.csproj` use the tested Project Navigator VSTO shell pattern.
-  - The Ribbon command is `Project Navigator` under `Mass Consultants tools`.
-  - The WebView2 shell loads the embedded `WebAppSource` frontend into `WebApp/index.html` at build time.
-  - Validation must happen in Microsoft Project because the print behavior cannot be accepted from the browser-only frontend.
+## Remaining administrative item
+- [ ] Add a GitHub remote to this repository and push the branch plus tag:
 
-## Next tasks after VSTO validation
-- [ ] Wire the Project Navigator frontend to live Project data through the WebView bridge
-- [ ] Adapt the license UI/contract to Project Navigator while keeping the same distribution system as `tilos-full-worflow`
-- [ ] Prepare MSI distribution under `Mass Consultants tools`
+```powershell
+git remote add origin <PROJECT_NAVIGATOR_GITHUB_URL>
+git push -u origin master --follow-tags
+```
 
-## Notes
-- Current repository gap detected on 2026-04-27: `ProjectAddin/ProjectAddin.csproj` and `ProjectAddin.sln` are not present, so the next reference-configuration step is blocked until the Visual Studio project exists or is restored.
-- VSTO integration must embed the latest `project-navigator` frontend, not an older copy. The required frontend version includes:
-  - the label extra-field option in task cards;
-  - the light-theme `Print` action with landscape default;
-  - the print command labeled `Print`, not `Print graph`.
-- Licensing and MSI distribution must follow `tilos-full-worflow`, including installation under the `Mass Consultants tools` group.
+## Future work
+- [ ] Rebuild and distribute the LBS MSI from the updated LBS source so both add-ins appear in the same `Mass Consultants tools` ribbon group.
+- [ ] Investigate intermittent pane-to-MS Project selection only if it becomes reproducible.
+- [ ] Add future functions only after branching or tagging from `v1.0.0-project-navigator-msi`, so the validated release remains recoverable.
