@@ -1,39 +1,45 @@
 # Current step
 
 ## Identifier
-REPO-MIGRATION-001
+VSTO-LIC-MSI-003
 
 ## Objective
-Make `project-navigator-addin - VTSO` the complete GitHub-ready Project Navigator VSTO repository.
+Ensure the public MSI uses the blocking server license flow, the internal MSI keeps the internal perpetual license, and the installed program names follow the Mass Consultants naming convention.
 
 ## Scope
-- Copy the tested VSTO source files from `C:\Users\yoram\source\repos\ProjectNavigatorAddin`.
-- Copy the MSI installer definitions and build script.
-- Copy third-party notices and active ribbon assets.
-- Embed the frontend files required by the VSTO build under `WebAppSource`.
-- Point the VSTO project to the embedded frontend instead of an external local path.
-- Remove the obsolete prototype `ProjectAddin` folder so the repository has one canonical VSTO project.
+- Make the MSI build script pass explicit public/internal license compile constants.
+- Add a runtime guard so internal perpetual mode can only activate for the internal assembly.
+- Preserve the public license screen and remote license validation flow.
+- Preserve the internal no-EULA, no-server perpetual behavior.
+- Rename the public installer product shown in Windows programs to `Mass Consultants Project Navigator`.
+- Rename the internal installer product shown in Windows programs to `Mass Consultants Project Navigator Internal`.
+- Prepare Project Navigator and LBS ribbon XML to share the same qualified Office group id after LBS is rebuilt.
 
 ## Out of scope
-- Changing Project Navigator runtime behavior.
-- Changing license validation behavior.
-- Publishing or signing production installers.
+- Changing the remote license server or D1 data.
+- Changing the EULA text.
+- Changing installer signing/publishing.
 
 ## Validation type
-Automatic build and packaging validation.
+Automatic build/packaging validation followed by manual MSI validation.
 
 ## Validation plan
-1. Build the VSTO project from this repository.
-2. Confirm the copied WebApp assets are included in the build output.
-3. Build the public MSI from this repository.
-4. Build the internal MSI from this repository.
-5. Confirm the generated MSI files exist in this repository's `dist` folder.
+1. Build the public MSI from this repository.
+2. Confirm the public build output uses `ProjectNavigatorAddin` and cannot activate internal perpetual mode by assembly name.
+3. Build the internal MSI from this repository.
+4. Confirm the internal build output uses `ProjectNavigatorAddinInternal` and can activate internal perpetual mode.
+5. Confirm public/internal MSI product names in WiX match the Mass Consultants naming convention.
+6. Confirm Project Navigator and LBS ribbon XML use the same `idQ` and namespace for the Mass Consultants group.
+7. Manually install both MSIs and confirm public shows the blocking license screen while internal does not.
 
 ## Acceptance criteria
-- `ProjectNavigatorAddin.sln` opens the canonical VSTO project at repository root.
-- The project no longer depends on a hard-coded external frontend path by default.
-- `WebAppSource/index.html`, `WebAppSource/styles.css`, `WebAppSource/js/app.js`, and frontend data files exist.
-- Public and internal MSI builds succeed from this repository.
+- Public MSI build succeeds and uses `ProjectNavigatorAddin`.
+- Public runtime cannot return `InternalPerpetual()` unless the assembly name is internal.
+- Internal MSI build succeeds and uses `ProjectNavigatorAddinInternal`.
+- Internal runtime remains perpetual and does not require the server.
+- Windows programs list shows `Mass Consultants Project Navigator` for the public MSI.
+- Windows programs list shows `Mass Consultants Project Navigator Internal` for the internal MSI.
+- Project Navigator and the next rebuilt LBS add-in can appear in the same Office ribbon group through `mc:MassConsultantsToolsGroup`.
 
 ## Status
 Validated

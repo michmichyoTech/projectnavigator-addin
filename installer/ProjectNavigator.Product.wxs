@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
   <Package
-    Name="Project Navigator"
+    Name="Mass Consultants Project Navigator"
     Manufacturer="Mass Consultants"
     Version="$(var.ProductVersion)"
     UpgradeCode="{AA895190-89FA-46D1-8492-3081DA500887}"
     Scope="perMachine">
     <SummaryInformation
-      Description="Project Navigator add-in for Microsoft Project"
+      Description="Mass Consultants Project Navigator add-in for Microsoft Project"
       Manufacturer="Mass Consultants" />
-    <MajorUpgrade DowngradeErrorMessage="A newer version of Project Navigator is already installed." />
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Mass Consultants Project Navigator is already installed." />
     <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
     <ui:WixUI Id="WixUI_Minimal" />
     <WixVariable Id="WixUILicenseRtf" Value="$(var.LicenseRtf)" />
@@ -20,7 +20,7 @@
       </Directory>
     </StandardDirectory>
 
-    <Feature Id="MainFeature" Title="Project Navigator" Level="1">
+    <Feature Id="MainFeature" Title="Mass Consultants Project Navigator" Level="1">
       <ComponentGroupRef Id="ProjectNavigatorPayload" />
       <ComponentRef Id="ProjectNavigatorAddinRegistration" />
       <ComponentRef Id="LegacyDevelopmentRegistrationCleanup" />

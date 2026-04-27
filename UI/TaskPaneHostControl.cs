@@ -574,11 +574,13 @@ namespace ProjectNavigatorAddin.UI
         private static HostLicenseRuntimeStatus ReadHostLicenseRuntimeStatus()
         {
 #if PROJECT_NAVIGATOR_INTERNAL_PERPETUAL_LICENSE || MCLBS_INTERNAL_PERPETUAL_LICENSE
-            return HostLicenseRuntimeStatus.InternalPerpetual();
-#else
+            if (IsInternalPerpetualAssembly())
+            {
+                return HostLicenseRuntimeStatus.InternalPerpetual();
+            }
+#endif
             LicenseLocalStore store = Globals.ThisAddIn?.LicenseLocalStore ?? new LicenseLocalStore();
             return store.ReadRuntimeStatus();
-#endif
         }
 
         private static async Task<HostLicenseRuntimeStatus> ReadHostLicenseRuntimeStatusAsync()
@@ -631,14 +633,17 @@ namespace ProjectNavigatorAddin.UI
         private static Task<HostLicenseValidationOutcome> ValidateHostLicenseAsync(string licenseKey = null)
         {
 #if PROJECT_NAVIGATOR_INTERNAL_PERPETUAL_LICENSE || MCLBS_INTERNAL_PERPETUAL_LICENSE
-            return Task.FromResult(new HostLicenseValidationOutcome
+            if (IsInternalPerpetualAssembly())
             {
-                Success = true,
-                RequestSent = false,
-                Error = string.Empty,
-                RuntimeStatus = HostLicenseRuntimeStatus.InternalPerpetual()
-            });
-#else
+                return Task.FromResult(new HostLicenseValidationOutcome
+                {
+                    Success = true,
+                    RequestSent = false,
+                    Error = string.Empty,
+                    RuntimeStatus = HostLicenseRuntimeStatus.InternalPerpetual()
+                });
+            }
+#endif
             LicenseLocalStore store = Globals.ThisAddIn?.LicenseLocalStore ?? new LicenseLocalStore();
 
             if (!string.IsNullOrWhiteSpace(licenseKey))
@@ -653,7 +658,12 @@ namespace ProjectNavigatorAddin.UI
             );
 
             return service.ValidateStoredLicenseAsync();
-#endif
+        }
+
+        private static bool IsInternalPerpetualAssembly()
+        {
+            string assemblyName = typeof(TaskPaneHostControl).Assembly.GetName().Name ?? string.Empty;
+            return assemblyName.EndsWith("Internal", StringComparison.OrdinalIgnoreCase);
         }
 
         private static object BuildProjectContext()

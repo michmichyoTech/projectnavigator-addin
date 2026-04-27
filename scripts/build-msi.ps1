@@ -225,10 +225,11 @@ if (-not $SkipBuild) {
     "/t:Restore,Clean,Build",
     "/p:Configuration=$Configuration",
     "/p:Platform=$Platform",
-    "/p:AssemblyName=$AddInBaseName"
+    "/p:AssemblyName=$AddInBaseName",
+    "/p:DefineConstants=VSTO40%3BUseOfficeInterop%3BTRACE%3BPROJECT_NAVIGATOR_PUBLIC_LICENSE_SERVER"
   )
   if ($IsInternalFlavor) {
-    $msbuildArgs += "/p:DefineConstants=VSTO40%3BUseOfficeInterop%3BTRACE%3BPROJECT_NAVIGATOR_INTERNAL_PERPETUAL_LICENSE"
+    $msbuildArgs[$msbuildArgs.Length - 1] = "/p:DefineConstants=VSTO40%3BUseOfficeInterop%3BTRACE%3BPROJECT_NAVIGATOR_INTERNAL_PERPETUAL_LICENSE"
   }
 
   & $msbuild @msbuildArgs

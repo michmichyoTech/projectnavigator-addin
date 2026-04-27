@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
   <Package
-    Name="Project Navigator Internal"
+    Name="Mass Consultants Project Navigator Internal"
     Manufacturer="Mass Consultants"
     Version="$(var.ProductVersion)"
     UpgradeCode="{4CB57E48-3778-4354-B3D3-2A70B10983F4}"
     Scope="perMachine">
     <SummaryInformation
-      Description="Project Navigator internal add-in for Microsoft Project"
+      Description="Mass Consultants Project Navigator Internal add-in for Microsoft Project"
       Manufacturer="Mass Consultants" />
-    <MajorUpgrade DowngradeErrorMessage="A newer version of Project Navigator Internal is already installed." />
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Mass Consultants Project Navigator Internal is already installed." />
     <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
 
     <StandardDirectory Id="ProgramFiles64Folder">
@@ -18,7 +18,7 @@
       </Directory>
     </StandardDirectory>
 
-    <Feature Id="MainFeature" Title="Project Navigator Internal" Level="1">
+    <Feature Id="MainFeature" Title="Mass Consultants Project Navigator Internal" Level="1">
       <ComponentGroupRef Id="ProjectNavigatorPayload" />
       <ComponentRef Id="InternalProjectNavigatorAddinRegistration" />
       <ComponentRef Id="InternalUserAddinRegistrationCleanup" />

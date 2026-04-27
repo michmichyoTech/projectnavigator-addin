@@ -21,11 +21,11 @@ namespace ProjectNavigatorAddin
         public string GetCustomUI(string ribbonId)
         {
             return
-                "<customUI xmlns='http://schemas.microsoft.com/office/2009/07/customui' onLoad='OnLoad'>" +
+                "<customUI xmlns='http://schemas.microsoft.com/office/2009/07/customui' xmlns:mc='urn:mass-consultants:tools' onLoad='OnLoad'>" +
                     "<ribbon>" +
                         "<tabs>" +
                             "<tab idMso='TabAddIns'>" +
-                                "<group id='TilosWorkflowGroup' label='Mass Consultants tools'>" +
+                                "<group idQ='mc:MassConsultantsToolsGroup' label='Mass Consultants tools'>" +
                                     "<toggleButton id='" + ToggleButtonId + "' label='Project Navigator' screentip='Display Project Navigator' supertip='Open or hide the Project Navigator pane.' size='large' showImage='true' getImage='GetLogoImage' onAction='OnToggleShell' getPressed='GetTogglePressed' />" +
                                 "</group>" +
                             "</tab>" +

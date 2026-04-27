@@ -514,6 +514,51 @@ Automatic build/packaging validation completed. Manual installer validation is r
 - `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build-msi.ps1 -Flavor Internal`: passed.
 - Generated internal MSI: `dist\ProjectNavigator-Internal-1.0.0.0.msi`.
 
+## 2026-04-27 - VSTO-LIC-MSI-003 public license flow and MSI names
+
+Automatic build/packaging validation completed. Manual installer validation is required.
+
+- Fixed the public/internal license split:
+  - public MSI builds with explicit `PROJECT_NAVIGATOR_PUBLIC_LICENSE_SERVER`;
+  - internal MSI builds with explicit `PROJECT_NAVIGATOR_INTERNAL_PERPETUAL_LICENSE`;
+  - internal perpetual mode is now additionally guarded by assembly name and only activates when the assembly name ends with `Internal`.
+- Verified staged assembly identities:
+  - public: `ProjectNavigatorAddin`;
+  - internal: `ProjectNavigatorAddinInternal`.
+- Verified internal perpetual guard by reflection:
+  - public staged assembly returns `False`;
+  - internal staged assembly returns `True`.
+- Updated installed program names:
+  - public WiX product name: `Mass Consultants Project Navigator`;
+  - internal WiX product name: `Mass Consultants Project Navigator Internal`.
+- Confirmed the public MSI still includes the EULA UI flow through `WixUI_Minimal` and `WixUILicenseRtf`.
+- Confirmed the internal MSI source still has no EULA UI flow.
+- Prepared shared Office ribbon grouping:
+  - Project Navigator uses `xmlns:mc='urn:mass-consultants:tools'`;
+  - Project Navigator uses `group idQ='mc:MassConsultantsToolsGroup'`;
+  - LBS source `shell-vsto/ProjectAddin/TilosRibbon.cs` now uses the same namespace and `idQ` for the next LBS MSI rebuild.
+- `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build-msi.ps1 -Flavor Public`: passed.
+- Generated public MSI: `dist\ProjectNavigator-1.0.0.0.msi`.
+- `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build-msi.ps1 -Flavor Internal`: passed.
+- Generated internal MSI: `dist\ProjectNavigator-Internal-1.0.0.0.msi`.
+
+Manual validation protocol:
+
+1. Uninstall existing Project Navigator public/internal builds if present.
+2. Install `dist\ProjectNavigator-1.0.0.0.msi`.
+3. Confirm Windows Programs shows `Mass Consultants Project Navigator`.
+4. Open Microsoft Project and confirm Project Navigator shows the blocking license screen and validates through the license server.
+5. Install `dist\ProjectNavigator-Internal-1.0.0.0.msi`.
+6. Confirm Windows Programs shows `Mass Consultants Project Navigator Internal`.
+7. Open Microsoft Project and confirm the internal add-in is not blocked by the license server.
+8. After rebuilding/installing the updated LBS MSI, confirm Project Navigator and LBS buttons appear in the same `Mass Consultants tools` ribbon group.
+
+Manual validation completed by the user:
+
+- Public MSI shows the EULA and uses the blocking server license flow.
+- Internal MSI does not show the EULA and keeps the internal perpetual license flow.
+- Project Navigator internal registry residue was cleaned from the current user Office add-in keys and caches before final validation.
+
 Manual validation protocol:
 
 1. Run `dist\ProjectNavigator-1.0.0.0.msi`.
