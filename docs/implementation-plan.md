@@ -56,10 +56,23 @@ git tag -a v1.0.0-project-navigator-msi -m "Validated Project Navigator MSI rele
 
 Future feature work should branch from or happen after this tag, without moving the tag unless deliberately creating a corrected release snapshot.
 
-## Remaining setup before GitHub push
-This repository currently has no remote configured. Add the GitHub remote, then push branch and tag:
+## GitHub publication
+Remote repository:
 
 ```powershell
-git remote add origin <PROJECT_NAVIGATOR_GITHUB_URL>
-git push -u origin master --follow-tags
+git remote -v
+# origin https://github.com/michmichyoTech/projectnavigator-addin.git
 ```
+
+The `master` branch and `v1.0.0-project-navigator-msi` tag have been pushed.
+
+## License stock export
+- Product code: `MCPROJNAV`.
+- Generated stock on 2026-04-27:
+  - 50 monthly licenses;
+  - 50 semiannual licenses;
+  - 50 annual licenses.
+- Stock licenses keep `expires_at_utc` empty until first activation, so the full license duration starts when the user registers the key.
+- Clear-key CSV export, same format as LBS: `private\mcprojnav-stock-licenses-20260427.csv`.
+- Admin ledger with clear keys: `private\mcprojnav-license-admin-ledger.csv`.
+- `private/` is intentionally ignored by Git.

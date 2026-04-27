@@ -38,16 +38,17 @@
 - [x] Project Navigator and LBS source are prepared to share the same Office ribbon group through `mc:MassConsultantsToolsGroup`.
 
 ## Frozen version
-- Local tag: `v1.0.0-project-navigator-msi`.
-- Tagged commit after documentation closure should be the source of truth for the validated MSI state.
+- Pushed tag: `v1.0.0-project-navigator-msi`.
+- Tagged commit is the source of truth for the validated MSI state.
 
-## Remaining administrative item
-- [ ] Add a GitHub remote to this repository and push the branch plus tag:
-
-```powershell
-git remote add origin <PROJECT_NAVIGATOR_GITHUB_URL>
-git push -u origin master --follow-tags
-```
+## Completed administrative items
+- [x] GitHub remote configured: `https://github.com/michmichyoTech/projectnavigator-addin.git`.
+- [x] `master` branch and `v1.0.0-project-navigator-msi` tag pushed.
+- [x] `private/` ignored so clear license-key exports are not committed.
+- [x] Project Navigator license stock generated and exported:
+  - 50 monthly licenses;
+  - 50 semiannual licenses;
+  - 50 annual licenses.
 
 ## Future work
 - [ ] Rebuild and distribute the LBS MSI from the updated LBS source so both add-ins appear in the same `Mass Consultants tools` ribbon group.

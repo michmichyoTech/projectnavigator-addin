@@ -589,16 +589,27 @@ Automatic validation completed.
 Documentation closure completed.
 
 - `docs/backlog.md` was updated to reflect the validated v1.0.0 state instead of the early bootstrap state.
-- `docs/implementation-plan.md` was updated to describe the current architecture, MSI build commands, license split, ribbon sharing, release tag, and pending GitHub remote setup.
+- `docs/implementation-plan.md` was updated to describe the current architecture, MSI build commands, license split, ribbon sharing, release tag, and GitHub publication.
 - `docs/current-step.md` remains `Validated` and records local commit/tag state.
-- Project Navigator release is frozen locally with tag `v1.0.0-project-navigator-msi`.
-- Project Navigator push is pending because this repository has no configured remote.
+- Project Navigator release is frozen with pushed tag `v1.0.0-project-navigator-msi`.
+- Project Navigator repository is pushed to `https://github.com/michmichyoTech/projectnavigator-addin.git`.
 - LBS source change for the shared ribbon group was committed and pushed separately:
   - `9e7a504 fix: share mass consultants ribbon group`
 
-Administrative next step:
+## 2026-04-27 - MCPROJNAV license stock generation
 
-```powershell
-git remote add origin <PROJECT_NAVIGATOR_GITHUB_URL>
-git push -u origin master --follow-tags
-```
+Automatic validation completed.
+
+- Created 50 monthly `MCPROJNAV` licenses in the remote Cloudflare D1 license registry.
+- Created 50 semiannual `MCPROJNAV` licenses in the remote Cloudflare D1 license registry.
+- Created 50 annual `MCPROJNAV` licenses in the remote Cloudflare D1 license registry.
+- Confirmed all stock licenses keep `expires_at_utc` empty before first activation, matching the LBS model where the license duration starts when the user registers the key.
+- Verified the final export contains 150 rows:
+  - `monthly`: 50;
+  - `semiannual`: 50;
+  - `annual`: 50.
+- Verified there are no missing clear license keys in the export.
+- Verified there are no non-empty `expires_at_utc` values in the export.
+- Export file: `private\mcprojnav-stock-licenses-20260427.csv`.
+- Ledger file: `private\mcprojnav-license-admin-ledger.csv`.
+- `private/` is ignored by Git to avoid committing clear license keys.
